@@ -1,0 +1,48 @@
+E621 AUTO-POSTING BOT - NOW ACTIVE!
+=====================================
+
+✅ WHAT'S NEW:
+- Bot now automatically posts e621 content every 5 minutes
+- No manual commands needed - it just works!
+- Rotates through your configured tag combinations
+- Shows e621 post IDs and direct links
+
+🤖 HOW IT WORKS:
+1. When you run 'npm run dev', the bot starts auto-posting
+2. Every 5 minutes, it selects a random post from the database
+3. Posts include e621 metadata: ID, score, favorites, artist
+4. Each post has a direct link to e621.net
+
+📊 DATABASE STATUS:
+- Contains 5,000+ posts from e621
+- Downloaded from e621 CSV exports
+- Filtered by your configured tags
+- Stored locally in Redis
+
+🎮 CONTROL COMMANDS:
+/dbinfo          - See database status & e621 post samples
+/autopost status - Check if auto-posting is active
+/autopost off    - Temporarily stop auto-posting
+/autopost on     - Resume auto-posting
+/post            - Get a post immediately (don't wait 5 min)
+
+📝 WHAT YOU'LL SEE:
+Every 5 minutes in your Telegram channel:
+
+"🔞 Auto-Post from e621 Database
+
+🎨 Post #1234567
+💯 Score: 150 | ❤️ Favs: 45
+🎨 Artist: some_artist
+🏷️ Tags: 25 tags
+
+🔗 View on e621"
+
+🔍 VERIFICATION:
+Run /dbinfo to see actual e621 posts in the database with IDs and links!
+
+The bot is 100% using e621 data - every post shows:
+- e621 post ID
+- Direct e621.net link
+- e621 metadata (scores, favorites)
+- Artist info from e621

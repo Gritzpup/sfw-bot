@@ -1,0 +1,41 @@
+{
+  "name": "nsfw-bot",
+  "version": "3.0.0",
+  "description": "E621 Telegram Bot with Redis Database",
+  "main": "dev.js",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node dev.js production",
+    "setup": "node setup.js",
+    "sync": "python3 initial_db_sync.py --years 5 --limit 50000 --no-confirm",
+    "sync:db": "python3 initial_db_sync.py --days 7 --no-confirm",
+    "sync:full": "python3 initial_db_sync.py --years 5 --no-confirm",
+    "sync:tags": "python3 sync_with_tags.py",
+    "sync:quick": "python3 quick_sync.py",
+    "sync:fix": "python3 fix_tag_sync.py",
+    "sync:daily": "./daily_sync.sh",
+    "test:post": "python3 test_posting.py",
+    "test:tags": "python3 diagnose_tags.py",
+    "redis": "redis-server redis.conf",
+    "bot": "python3 nsfw_bot_redis.py",
+    "chat-id": "source venv/bin/activate && python3 get_chat_id.py",
+    "cleanup": "python3 utils/cleanup.py",
+    "memory": "python3 utils/monitor_memory.py",
+    "memory:watch": "python3 utils/monitor_memory.py --continuous 30",
+    "clean": "redis-cli -p 16379 shutdown nowait 2>/dev/null; lsof -ti :16379 | xargs -r kill -9 2>/dev/null; pkill -f nsfw_bot_redis 2>/dev/null || true",
+    "kill": "lsof -ti :16379 | xargs -r kill -9 2>/dev/null; pkill -f nsfw_bot_redis 2>/dev/null || true"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "e621",
+    "redis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0",
+    "python": ">=3.8.0"
+  }
+}

@@ -1,0 +1,38 @@
+[Unit]
+Description=NSFW Telegram Bot with 2GB Memory Limit
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntubox
+WorkingDirectory=/home/ubuntubox/Documents/Github/nsfw-bot
+ExecStartPre=/usr/bin/python3 utils/cleanup.py
+ExecStart=/usr/bin/node dev.js
+Restart=on-failure
+RestartSec=10
+
+# Memory limits - STRICT 2GB LIMIT
+MemoryMax=2G
+MemoryHigh=1.8G
+MemorySwapMax=0
+
+# CPU limits - 50% of one core
+CPUQuota=50%
+
+# IO limits
+IOWeight=10
+
+# Process limits
+TasksMax=50
+
+# Environment
+Environment="NODE_ENV=production"
+Environment="PYTHONOPTIMIZE=2"
+Environment="PYTHONMALLOC=malloc"
+
+# Logging
+StandardOutput=append:/home/ubuntubox/Documents/Github/nsfw-bot/logs/bot.log
+StandardError=append:/home/ubuntubox/Documents/Github/nsfw-bot/logs/bot-error.log
+
+[Install]
+WantedBy=multi-user.target

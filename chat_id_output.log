@@ -1,0 +1,275 @@
+2025-09-01 23:11:03,387 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getMe "HTTP/1.1 200 OK"
+2025-09-01 23:11:03,517 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/deleteWebhook "HTTP/1.1 200 OK"
+2025-09-01 23:11:03,522 - telegram.ext.Application - INFO - Application started
+2025-09-01 23:11:08,384 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 409 Conflict"
+2025-09-01 23:11:08,385 - telegram.ext.Updater - ERROR - Error while getting Updates: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:08,385 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 381, in _request_wrapper
+    raise Conflict(message)
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:09,549 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 200 OK"
+2025-09-01 23:11:10,335 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/sendMessage "HTTP/1.1 200 OK"
+2025-09-01 23:11:13,826 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 409 Conflict"
+2025-09-01 23:11:13,827 - telegram.ext.Updater - ERROR - Error while getting Updates: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:13,827 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 381, in _request_wrapper
+    raise Conflict(message)
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:19,590 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 409 Conflict"
+2025-09-01 23:11:19,591 - telegram.ext.Updater - ERROR - Error while getting Updates: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:19,591 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 381, in _request_wrapper
+    raise Conflict(message)
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:26,605 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 409 Conflict"
+2025-09-01 23:11:26,608 - telegram.ext.Updater - ERROR - Error while getting Updates: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:26,609 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 381, in _request_wrapper
+    raise Conflict(message)
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:32,515 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 409 Conflict"
+2025-09-01 23:11:32,516 - telegram.ext.Updater - ERROR - Error while getting Updates: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:32,516 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 381, in _request_wrapper
+    raise Conflict(message)
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:41,943 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 409 Conflict"
+2025-09-01 23:11:41,943 - telegram.ext.Updater - ERROR - Error while getting Updates: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:41,944 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 381, in _request_wrapper
+    raise Conflict(message)
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:49,789 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 200 OK"
+2025-09-01 23:11:50,596 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/sendMessage "HTTP/1.1 200 OK"
+2025-09-01 23:11:55,926 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 409 Conflict"
+2025-09-01 23:11:55,927 - telegram.ext.Updater - ERROR - Error while getting Updates: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:11:55,927 - telegram.ext.Application - ERROR - No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 688, in _network_loop_retry
+    if not await action_cb():
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 384, in polling_action_cb
+    raise exc
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 373, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 558, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 3584, in get_updates
+    await self._post(
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 340, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntubox/Documents/Github/nsfw-bot/venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 381, in _request_wrapper
+    raise Conflict(message)
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2025-09-01 23:12:03,369 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8468806241:AAFz5AUwYGtbfZrI6sNkigx_KKdc3Ke_-yY/getUpdates "HTTP/1.1 200 OK"
+2025-09-01 23:12:03,370 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2025-09-01 23:12:03,370 - telegram.ext.Application - INFO - Application.stop() complete
+🤖 Bot started! Waiting for messages...
+Add this bot to your group and send any message to get the chat ID.
+
+==================================================
+Chat ID: -1002924580450
+Chat Type: supergroup
+Chat Title: Gritzpup's Haven (NSFW Posting)
+Message from: Gritzpup (@Gritzpup)
+Topic/Thread ID: 3
+==================================================
+
+
+==================================================
+Chat ID: -1002924580450
+Chat Type: supergroup
+Chat Title: Gritzpup's Haven (NSFW Posting)
+Message from: Gritzpup (@Gritzpup)
+Topic/Thread ID: 3
+==================================================
+

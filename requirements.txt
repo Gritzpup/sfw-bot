@@ -1,0 +1,6 @@
+python-telegram-bot==20.7
+requests==2.31.0
+python-dotenv==1.0.0
+redis==5.0.1
+hiredis==2.3.2
+psutil==5.9.6

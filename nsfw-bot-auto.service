@@ -1,0 +1,24 @@
+[Unit]
+Description=NSFW Bot Auto Startup with Duplicate Prevention
+After=network.target redis.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=ubuntubox
+Group=ubuntubox
+WorkingDirectory=/home/ubuntubox/Documents/Github/nsfw-bot
+ExecStartPre=/home/ubuntubox/Documents/Github/nsfw-bot/cleanup_and_prepare.sh
+ExecStart=/home/ubuntubox/Documents/Github/nsfw-bot/run_bot_forever.sh
+ExecStop=/home/ubuntubox/Documents/Github/nsfw-bot/stop_bot_clean.sh
+Restart=always
+RestartSec=10
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

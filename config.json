@@ -1,0 +1,56 @@
+{
+  "tags": {
+    "combinations": [
+      "male/male cute romantic -female rating:s",
+      "male/male adorable wholesome -female rating:s", 
+      "gay love scenic -female rating:s",
+      "male/male cuddling romantic -female rating:s",
+      "gay couple cute -female rating:s",
+      "male/male hug adorable -female rating:s",
+      "gay kiss wholesome -female rating:s"
+    ],
+    "info": {
+      "description": "Tag combinations for e621 searches with quality filters",
+      "syntax": {
+        "space": "AND operator - all tags must be present",
+        "~()": "OR operator - any tag in parentheses",
+        "-": "NOT operator - exclude tags",
+        "score:>N": "Minimum score filter",
+        "favcount:>N": "Minimum favorites filter",
+        "order:": "Sort results (score, favcount, id, random)",
+        "rating:": "Filter by rating (s=safe, q=questionable, e=explicit)"
+      }
+    }
+  },
+  "blacklist": {
+    "tags": [
+      "gore", "bestiality", "scat", "vore", "death", "young", "cub", "explicit", 
+      "questionable", "nsfw", "penis", "anus", "genital", "nude", "naked", "sex",
+      "female/female", "intersex", "gynomorph", "andromorph", "herm", "maleherm",
+      "breasts", "big_breasts", "huge_breasts", "small_breasts", "pussy", "vagina", 
+      "vaginal", "vaginal_penetration", "clitoris", "uterus", "ovaries",
+      "male/female", "female/male", "straight", "hetero", "heterosexual",
+      "pregnant", "pregnancy", "impregnation", "birth", "erection", "penetration"
+    ],
+    "artists": [],
+    "min_score": 10,
+    "min_favcount": 5,
+    "max_downvotes": 10,
+    "excluded_ratings": ["q", "e"]
+  },
+  "preferences": {
+    "favorite_artists": [],
+    "preferred_tags": ["cute", "romantic", "wholesome", "adorable", "scenic", "loving", "sweet", "tender", "heartwarming"],
+    "file_size_limit_mb": 20,
+    "min_dimensions": {
+      "width": 500,
+      "height": 500
+    },
+    "show_search_info": true,
+    "detailed_stats": true
+  },
+  "post_interval": 3600,
+  "posts_per_tag": 5,
+  "cache_duration": 300,
+  "max_cache_size": 500
+}
