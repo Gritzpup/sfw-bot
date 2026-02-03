@@ -10,7 +10,7 @@ from redis.exceptions import ConnectionError, TimeoutError
 logger = logging.getLogger(__name__)
 
 class RedisManager:
-    def __init__(self, host='127.0.0.1', port=16379, db=0):
+    def __init__(self, host='127.0.0.1', port=16380, db=0):
         self.host = host
         self.port = port
         self.db = db

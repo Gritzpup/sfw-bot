@@ -15,6 +15,7 @@ from telegram import Bot, Update, Message
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 from telegram.error import TelegramError
 from dotenv import load_dotenv
+from urllib.parse import urlparse
 
 # Add current directory to path for imports
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -81,7 +82,102 @@ class E621BotRedis:
         self.startup_time = time.time()  # Track when bot started
         
         # Configure duplicate prevention hours (how long to remember posted content)
-        self.duplicate_prevention_hours = 48  # Prevent duplicates for 48 hours
+        self.duplicate_prevention_hours = 168  # Prevent duplicates for 7 days
+        
+        # Enhanced duplicate tracking
+        self.url_hash_cache = {}  # Cache URL -> content hash mappings
+    
+    async def _get_image_content_hash(self, file_url: str) -> Optional[str]:
+        """Get content hash of image file for enhanced duplicate detection"""
+        try:
+            # Check cache first
+            if file_url in self.url_hash_cache:
+                return self.url_hash_cache[file_url]
+            
+            # Download image headers only first to check size
+            head_response = requests.head(file_url, headers=self.headers, timeout=10)
+            if head_response.status_code != 200:
+                return None
+            
+            # Check file size (skip files larger than 20MB to avoid memory issues)
+            content_length = head_response.headers.get('content-length')
+            if content_length and int(content_length) > 20 * 1024 * 1024:
+                logger.warning(f"Skipping hash calculation for large file: {content_length} bytes")
+                return None
+            
+            # Download and hash the actual content
+            response = requests.get(file_url, headers=self.headers, timeout=30, stream=True)
+            if response.status_code == 200:
+                hasher = hashlib.sha256()
+                for chunk in response.iter_content(chunk_size=8192):
+                    hasher.update(chunk)
+                
+                content_hash = hasher.hexdigest()
+                
+                # Cache the result
+                self.url_hash_cache[file_url] = content_hash
+                
+                # Limit cache size to prevent memory issues
+                if len(self.url_hash_cache) > 1000:
+                    # Remove oldest entries (simple FIFO)
+                    oldest_key = next(iter(self.url_hash_cache))
+                    del self.url_hash_cache[oldest_key]
+                
+                return content_hash
+        except Exception as e:
+            logger.debug(f"Error calculating content hash for {file_url}: {e}")
+        
+        return None
+    
+    async def _is_duplicate_content(self, post: Dict) -> Tuple[bool, str]:
+        """Enhanced duplicate detection using multiple methods"""
+        try:
+            post_id = post.get('id')
+            md5_hash = post.get('md5')
+            file_url = post.get('file_url') or post.get('file', {}).get('url', '')
+            
+            # Check 1: Post ID (fastest)
+            if post_id and self.redis_manager.is_recently_posted(str(post_id), self.duplicate_prevention_hours):
+                return True, f"Post ID {post_id} was recently posted"
+            
+            # Check 2: e621 MD5 hash (very reliable)
+            if md5_hash and self.redis_manager.is_hash_recently_posted(md5_hash, self.duplicate_prevention_hours):
+                return True, f"MD5 hash {md5_hash} was recently posted"
+            
+            # Check 3: Content hash (for enhanced detection)
+            if file_url:
+                content_hash = await self._get_image_content_hash(file_url)
+                if content_hash:
+                    # Check if this content hash was posted recently
+                    content_hash_key = f"content_hash:{content_hash}"
+                    if self.redis_manager.is_hash_recently_posted(content_hash_key, self.duplicate_prevention_hours):
+                        return True, f"Content hash {content_hash[:8]}... was recently posted"
+            
+            return False, "No duplicates detected"
+            
+        except Exception as e:
+            logger.error(f"Error in duplicate detection: {e}")
+            return False, "Error in duplicate check, allowing post"
+    
+    async def _mark_post_as_posted(self, post: Dict, content_hash: str = None):
+        """Mark post as posted using multiple tracking methods"""
+        try:
+            post_id = post.get('id')
+            md5_hash = post.get('md5')
+            
+            # Mark using existing method
+            if post_id:
+                self.redis_manager.mark_as_posted(str(post_id), md5_hash)
+            
+            # Also mark content hash if available
+            if content_hash:
+                content_hash_key = f"content_hash:{content_hash}"
+                current_time = datetime.now().timestamp()
+                self.redis_manager.redis_client.zadd('posted:hashes', {content_hash_key: current_time})
+                logger.debug(f"Marked content hash as posted: {content_hash[:8]}...")
+                
+        except Exception as e:
+            logger.error(f"Error marking post as posted: {e}")
     
     def _load_config(self) -> Dict:
         """Load configuration from config.json"""
@@ -576,9 +672,11 @@ class E621BotRedis:
                                     ):
                                         # Also check MD5 hash if available
                                         md5_hash = post.get('md5')
-                                        if not md5_hash or not self.redis_manager.is_hash_recently_posted(
-                                            md5_hash, self.duplicate_prevention_hours
-                                        ):
+                                        hash_check_passed = (md5_hash is None or 
+                                                            not self.redis_manager.is_hash_recently_posted(
+                                                                md5_hash, self.duplicate_prevention_hours
+                                                            ))
+                                        if hash_check_passed:
                                             matching_posts.append(post)
                                             
                                             if len(matching_posts) >= limit:
@@ -704,13 +802,15 @@ class E621BotRedis:
                     disable_notification=True  # Silent (no sound), but notification still appears
                 )
             
-            # Mark as posted in Redis for duplicate prevention
+            # Mark as posted in Redis for duplicate prevention with enhanced tracking
             if message:
-                post_id = post.get('id')
-                md5_hash = post.get('md5')
-                if post_id:
-                    self.redis_manager.mark_as_posted(str(post_id), md5_hash)
-                    logger.debug(f"Marked manual post {post_id} as posted in Redis")
+                file_url = post.get('file_url') or post.get('file', {}).get('url', '')
+                content_hash = None
+                if file_url:
+                    content_hash = await self._get_image_content_hash(file_url)
+                
+                await self._mark_post_as_posted(post, content_hash)
+                logger.debug(f"Marked manual post {post.get('id')} as posted with enhanced tracking")
             
             return message
             
@@ -774,27 +874,45 @@ class E621BotRedis:
                 if not posts:
                     # Clean tags for display (remove -female and other exclusions)
                     display_tags = current_tags.split()[0] if current_tags else "posts"
-                    logger.info(f"No posts found for {display_tags}, trying API...")
+                    # logger.info(f"No posts found for {display_tags}, trying API...")
                     posts = await self._fetch_from_api(current_tags)
-                    logger.info(f"Fetched {len(posts)} posts from API")
-                    
+                    # logger.info(f"Fetched {len(posts)} posts from API")
+
                     if posts:
                         # Store new posts in database
                         self.redis_manager.bulk_store_posts(posts[:20])
-                        logger.info(f"Stored {min(20, len(posts))} posts in database")
+                        # logger.info(f"Stored {min(20, len(posts))} posts in database")
                 
                 if posts:
-                    # Select random post (duplicate prevention is now handled in database filtering)
-                    post = random.choice(posts)
-                    post_id = post.get('id')
-                    # logger.info(f"Selected post {post_id} for auto-posting")
+                    # Try to find a non-duplicate post with enhanced checking
+                    attempts = 0
+                    max_attempts = min(10, len(posts))  # Try up to 10 posts
+                    selected_post = None
                     
-                    # Send directly to channel
-                    await self._send_auto_post(post, current_tags)
+                    while attempts < max_attempts and not selected_post:
+                        post = random.choice(posts)
+                        post_id = post.get('id')
+                        
+                        # Enhanced duplicate detection
+                        is_duplicate, reason = await self._is_duplicate_content(post)
+                        if not is_duplicate:
+                            selected_post = post
+                            # logger.info(f"Selected post {post_id} for auto-posting after {attempts + 1} attempts")
+                            break
+                        else:
+                            logger.debug(f"Skipping post {post_id}: {reason}")
+                            posts.remove(post)  # Remove from current selection to avoid re-selecting
+                            attempts += 1
                     
-                    # Track the post
-                    if post.get('md5'):
-                        self.stats_tracker.track_post_view(post['md5'], 'auto_post')
+                    if selected_post:
+                        # Send directly to channel
+                        await self._send_auto_post(selected_post, current_tags)
+                        
+                        # Track the post
+                        if selected_post.get('md5'):
+                            self.stats_tracker.track_post_view(selected_post['md5'], 'auto_post')
+                    else:
+                        logger.warning(f"All {max_attempts} randomly selected posts were duplicates for tags: {current_tags}")
                 else:
                     logger.warning(f"No posts available for auto-posting with tags: {current_tags}")
                 
@@ -854,9 +972,9 @@ class E621BotRedis:
                 # Remove rating suffix if present
                 if ' rating:' in display_tag:
                     display_tag = display_tag.split(' rating:')[0].strip()
-                
-                # Debug log
-                logger.info(f"Search tag cleaning: '{search_tags}' -> '{display_tag}'")
+
+                # Debug log - disabled to reduce spam
+                # logger.info(f"Search tag cleaning: '{search_tags}' -> '{display_tag}'")
                 
                 if display_tag:
                     caption += f"🔍 Search: {display_tag}\n\n"
@@ -1011,12 +1129,14 @@ class E621BotRedis:
             if message and post.get('md5'):
                 self.recent_messages[message.message_id] = post['md5']
                 
-                # Mark as posted in Redis for duplicate prevention
-                post_id = post.get('id')
-                md5_hash = post.get('md5')
-                if post_id:
-                    self.redis_manager.mark_as_posted(str(post_id), md5_hash)
-                    logger.debug(f"Marked post {post_id} as posted in Redis")
+                # Enhanced marking with content hash
+                file_url = post.get('file_url') or post.get('file', {}).get('url', '')
+                content_hash = None
+                if file_url:
+                    content_hash = await self._get_image_content_hash(file_url)
+                
+                await self._mark_post_as_posted(post, content_hash)
+                logger.debug(f"Marked post {post.get('id')} as posted with enhanced tracking")
                 
                 # logger.info(f"✅ Auto-post sent successfully: Message ID {message.message_id}")
             else:

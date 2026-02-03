@@ -1,13 +1,13 @@
 {
   "tags": {
     "combinations": [
-      "male/male cute romantic -female rating:s",
-      "male/male adorable wholesome -female rating:s", 
-      "gay love scenic -female rating:s",
-      "male/male cuddling romantic -female rating:s",
-      "gay couple cute -female rating:s",
-      "male/male hug adorable -female rating:s",
-      "gay kiss wholesome -female rating:s"
+      "male/male rating:s",
+      "gay rating:s -female", 
+      "male/male cute rating:s",
+      "gay romantic rating:s",
+      "male/male wholesome rating:s",
+      "gay love rating:s",
+      "male duo rating:s"
     ],
     "info": {
       "description": "Tag combinations for e621 searches with quality filters",
@@ -34,7 +34,7 @@
     ],
     "artists": [],
     "min_score": 10,
-    "min_favcount": 5,
+    "min_favcount": 50,
     "max_downvotes": 10,
     "excluded_ratings": ["q", "e"]
   },
@@ -49,7 +49,7 @@
     "show_search_info": true,
     "detailed_stats": true
   },
-  "post_interval": 3600,
+  "post_interval": 60,
   "posts_per_tag": 5,
   "cache_duration": 300,
   "max_cache_size": 500

@@ -8,6 +8,28 @@ echo "========================================"
 # Set working directory
 cd "$(dirname "$0")"
 
+# Check for existing instances and kill them
+echo "🔍 Checking for existing sfw-bot instances..."
+if pgrep -f "sfw_bot_redis.py" > /dev/null; then
+    echo "⚠️  Found existing sfw-bot instance. Stopping..."
+    pkill -f "sfw_bot_redis.py" || true
+    sleep 2
+fi
+
+# Create lock file to prevent multiple instances
+LOCK_FILE="/tmp/sfw_bot.lock"
+if [ -f "$LOCK_FILE" ]; then
+    LOCK_PID=$(cat "$LOCK_FILE")
+    if kill -0 "$LOCK_PID" 2>/dev/null; then
+        echo "❌ Another sfw-bot instance is already running (PID: $LOCK_PID)"
+        exit 1
+    else
+        echo "🔧 Removing stale lock file..."
+        rm -f "$LOCK_FILE"
+    fi
+fi
+echo $$ > "$LOCK_FILE"
+
 # Create necessary directories
 mkdir -p redis_data logs e621_exports
 
@@ -19,11 +41,11 @@ if ! command -v redis-server &> /dev/null; then
 fi
 
 # Stop any existing Redis instance on our custom port
-echo "Stopping any existing Redis instance on port 16379..."
-redis-cli -p 16379 shutdown 2>/dev/null || true
+echo "Stopping any existing Redis instance on port 16380..."
+redis-cli -p 16380 shutdown 2>/dev/null || true
 
 # Start Redis with custom configuration
-echo "Starting Redis server on port 16379..."
+echo "Starting Redis server on port 16380..."
 redis-server redis.conf &
 REDIS_PID=$!
 
@@ -31,9 +53,9 @@ REDIS_PID=$!
 sleep 2
 
 # Check if Redis is running
-redis-cli -p 16379 ping > /dev/null 2>&1
+redis-cli -p 16380 ping > /dev/null 2>&1
 if [ $? -eq 0 ]; then
-    echo "✅ Redis is running on port 16379"
+    echo "✅ Redis is running on port 16380"
 else
     echo "❌ Failed to start Redis"
     exit 1
@@ -83,11 +105,13 @@ EOF
 echo ""
 echo "Starting the bot..."
 echo "========================================"
-python3 nsfw_bot_redis.py
+python3 sfw_bot_redis.py
 
 # Cleanup on exit
 echo ""
 echo "Shutting down..."
-redis-cli -p 16379 shutdown
+redis-cli -p 16380 shutdown
 wait $REDIS_PID
+# Remove lock file
+rm -f "$LOCK_FILE"
 echo "✅ Shutdown complete"
